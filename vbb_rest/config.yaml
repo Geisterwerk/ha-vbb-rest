@@ -1,0 +1,24 @@
+name: VBB-REST lokal
+version: "6.0.7-1"
+slug: vbb_rest
+description: >-
+  Lokaler Betrieb von vbb-rest (derhuerst/vbb-rest) – HTTP-API für Abfahrten
+  in Berlin/Brandenburg, unabhängig von v6.vbb.transport.rest.
+url: https://github.com/Geisterwerk/ha-vbb-rest
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: vbb-rest HTTP-API (nur im LAN freigeben)
+watchdog: tcp://[HOST]:[PORT:3000]
+options:
+  redis_url: ""
+  log_hafas: false
+schema:
+  redis_url: str?
+  log_hafas: bool
