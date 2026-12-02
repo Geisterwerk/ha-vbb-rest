@@ -21,6 +21,7 @@ Deine Abfahrtsanzeige ist dann nicht mehr vom öffentlichen Server abhängig.
 |-------------|-----------|
 | `redis_url` | Optional. URL eines Redis-Servers (z. B. `redis://<REDIS_HOST>:6379`) als Cache. Leer lassen = kein Cache (für eine Anzeige völlig ausreichend). |
 | `log_hafas` | Nur zur Fehlersuche: protokolliert HAFAS-Anfragen/-Antworten im Container. Normalerweise aus. |
+| `locations_station_as_stop` | Standard an. Die Haltestellensuche (`/locations`) meldet VBB-Stationen mit `type: "stop"` statt `"station"`. Nötig für Integrationen, die nur `stop` übernehmen (z. B. vas3k/home-assistant-berlin-transport). Abfahrten sind davon nicht betroffen. |
 
 **Port:** Im Container immer 3000. Den Port im Heimnetz änderst du unter
 *Netzwerk* auf der Konfigurationsseite der App. Feld leeren = Port nicht

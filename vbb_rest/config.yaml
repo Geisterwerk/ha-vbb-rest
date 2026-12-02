@@ -1,5 +1,5 @@
 name: VBB-REST lokal
-version: "6.0.7-1"
+version: "6.0.7-2"
 slug: vbb_rest
 description: >-
   Lokaler Betrieb von vbb-rest (derhuerst/vbb-rest) – HTTP-API für Abfahrten
@@ -19,6 +19,8 @@ watchdog: tcp://[HOST]:[PORT:3000]
 options:
   redis_url: ""
   log_hafas: false
+  locations_station_as_stop: true
 schema:
   redis_url: str?
   log_hafas: bool
+  locations_station_as_stop: bool

@@ -23,6 +23,13 @@ if [ "$(opt log_hafas)" = "true" ]; then
   echo "[vbb_rest] HAFAS-Protokoll aktiv (/tmp/hafas.log, nur Fehlersuche)."
 fi
 
+if [ "$(opt locations_station_as_stop)" = "false" ]; then
+  unset LOCATIONS_STATION_AS_STOP
+else
+  export LOCATIONS_STATION_AS_STOP=true
+  echo "[vbb_rest] /locations: Stationen werden als type stop gemeldet (Kompatibilitaet)."
+fi
+
 export PORT=3000
 echo "[vbb_rest] Starte vbb-rest $(node -p 'require("/app/package.json").version') auf Port ${PORT} ..."
 cd /app

@@ -8,6 +8,7 @@ WORKDIR /app
 
 # Fest eingefrorene Abhaengigkeiten (in diesem Repo erzeugt, siehe DOCS.md).
 COPY package-lock.json /tmp/package-lock.json
+COPY patch-locations.mjs /tmp/patch-locations.mjs
 
 # vbb-rest in fester Version (Git-Tag) holen und Abhaengigkeiten installieren.
 # git wird nur waehrend des Builds gebraucht (vbb-hafas bezieht
@@ -17,6 +18,7 @@ RUN apk add --no-cache --virtual .fetch curl git \
  && curl -fsSL "https://codeload.github.com/derhuerst/vbb-rest/tar.gz/refs/tags/${VBB_REST_VERSION}" \
     | tar -xz --strip-components=1 -C /app \
  && mv /tmp/package-lock.json /app/package-lock.json \
+ && node /tmp/patch-locations.mjs /app/api.js \
  && npm ci --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund \
  && npm cache clean --force \
  && apk del .fetch
